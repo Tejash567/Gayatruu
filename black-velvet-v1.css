@@ -1,0 +1,23 @@
+/* The black edition uses the same original velvet artwork, styled in charcoal.
+   Other palette accents and every interactive chapter are preserved. */
+:root{--black-velvet:#090909}
+html,body.chapter-mode{background-color:var(--black-velvet)}
+body.chapter-mode::before{background:var(--black-velvet)}
+.hero,body.chapter-mode #story[data-theme]{
+ isolation:isolate;background:var(--black-velvet)!important;background-image:none!important;
+}
+.black-velvet{
+ position:absolute;inset:0;pointer-events:none;z-index:-2;
+ background:url('velvet-cloth.webp') center/cover no-repeat;
+ filter:grayscale(1) brightness(.86);opacity:.83;
+}
+#story .black-velvet{z-index:-1}
+.chapter-nav{background:#080808d9;border-top-color:#c9a87c55}
+.top-actions .pill{background:#101010b8}
+.chapter-stage .gift-note,.chapter-stage .flower-message{background:#111111b0}
+.chapter-stage .clock{background:#11111180}
+.chapter-stage .flower{background:#11111144}
+.chapter-stage .flower[aria-pressed=true]{background:#b8866540}
+.playlist-link{background:#14141475}
+.proposal-answer .ring-stage::before{background:radial-gradient(ellipse at 50% 55%,#ad98852d,transparent 75%)}
+.hero .tap-hint{background:transparent}

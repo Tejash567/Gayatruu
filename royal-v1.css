@@ -1,0 +1,263 @@
+/* Royal edition — a richly decorated, adaptive invitation in a family of maroons. */
+:root{
+ --cream:#fff2df;--gold:#d4ae74;--gold2:#f4dba7;--wine:#5b1028;--wine2:#7c233b;
+}
+body.chapter-mode{background:#541128}
+body.chapter-mode::before{background:radial-gradient(ellipse at 45% 20%,#92405a,#591326 54%,#340a1a)}
+.hero{background-color:#521124}
+.hero::after{background:radial-gradient(ellipse at 50% 47%,#953b4e4d 0,transparent 62%),linear-gradient(110deg,#781c3c22,#3d07192b)}
+.hero .env-front{background:linear-gradient(145deg,#b74960,#8c2340 50%,#5c152d)}
+.hero .env-flap{background:linear-gradient(145deg,#d07683,#963653 60%,#771d36)}
+.hero .env-back{background:linear-gradient(135deg,#88213a,#64152d)}
+.hero .env-seal{background:radial-gradient(circle at 34% 24%,#de667a,#a72b4b 40%,#630e2a 86%)}
+#story{isolation:isolate;--scene-core:#8c3850;--scene-mid:#6f1e35;--scene-deep:#3c0a19;
+ background:radial-gradient(ellipse 75% 90% at 49% 41%,var(--scene-core) 0,var(--scene-mid) 45%,var(--scene-deep) 100%);}
+#story[data-theme=rosewood]{--scene-core:#99495d;--scene-mid:#74283e;--scene-deep:#430e25}
+#story[data-theme=cranberry]{--scene-core:#a64950;--scene-mid:#792437;--scene-deep:#3f0b20}
+#story[data-theme=claret]{--scene-core:#854052;--scene-mid:#641e35;--scene-deep:#3a0b23}
+#story[data-theme=oxblood]{--scene-core:#913d48;--scene-mid:#702b37;--scene-deep:#400f20}
+#story[data-theme=mulberry]{--scene-core:#8b4764;--scene-mid:#642844;--scene-deep:#3a1430}
+#story[data-theme=ruby]{--scene-core:#9e3651;--scene-mid:#791d37;--scene-deep:#3c0a22}
+#story[data-theme=plum]{--scene-core:#8f4561;--scene-mid:#66304c;--scene-deep:#391b37}
+.scene-decor{position:absolute;inset:0 0 calc(62px + var(--safe-bottom)) 0;overflow:hidden;pointer-events:none;z-index:0}
+.scene-floral{position:absolute;inset:0;background:url('floral-stationery.webp') center center/100% 100% no-repeat;opacity:.74;
+ mask-image:linear-gradient(90deg,#000 0%,#000d 13%,#0000 34%,#0000 66%,#000d 87%,#000 100%);animation:floralGlow 13s ease-in-out infinite}
+@keyframes floralGlow{0%,100%{opacity:.67}50%{opacity:.83}}
+.scene-frame{position:absolute;inset:30px 16px 13px;border:1px solid #d5ae7480;box-shadow:inset 0 0 70px #25031933;outline:1px solid #d5ae7438;outline-offset:-7px}
+.scene-frame i{position:absolute;width:46px;height:46px;border-top:2px solid #e0b57c;border-left:2px solid #e0b57c;border-radius:18px 0 0 0;opacity:.88}
+.scene-frame i::before{content:'❦';position:absolute;left:7px;top:4px;color:#efce9c;font:25px Georgia,serif;line-height:1;text-shadow:0 1px 12px #b1715c}
+.scene-frame i:nth-child(1){top:6px;left:6px}
+.scene-frame i:nth-child(2){top:6px;right:6px;transform:scaleX(-1)}
+.scene-frame i:nth-child(3){bottom:6px;left:6px;transform:scaleY(-1)}
+.scene-frame i:nth-child(4){bottom:6px;right:6px;transform:scale(-1)}
+.scene-halo{position:absolute;left:50%;top:46%;width:min(72vw,980px);height:74%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #e1b77c19;box-shadow:0 0 0 14px #e9bd8310,0 0 0 28px #d7ae7110;opacity:.7}
+#story[data-theme=claret] .scene-halo,#story[data-theme=oxblood] .scene-halo{opacity:.25}
+.chapter-stage{z-index:1;position:relative;padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right));scrollbar-color:#d9b98285 transparent}
+.chapter-stage section{max-width:1140px}
+.chapter-stage section.chapter-active{animation-duration:.78s}
+.chapter-stage h2{font-size:clamp(35px,min(6vw,8.3vh),74px);font-weight:500;letter-spacing:-.027em;color:#fff2e6;text-shadow:0 4px 22px #310719a0;line-height:1.04;margin-bottom:clamp(14px,3vh,30px)}
+.chapter-stage .section-ornament{color:#f1c88c;font-size:clamp(22px,3vw,33px);display:flex;gap:11px;align-items:center;justify-content:center;width:min(360px,70%);margin:0 auto 7px;letter-spacing:.1em}
+.chapter-stage .section-ornament::before,.chapter-stage .section-ornament::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#d8ab6cbd)}
+.chapter-stage .section-ornament::after{transform:scaleX(-1)}
+.chapter-stage .kicker{font-size:12px;letter-spacing:.13em;color:#ffe2b0}
+.chapter-stage .paper{background:radial-gradient(ellipse at center,#fff8e9 15%,#f5e1c4 88%,#e6c69a);color:#5e2137;border:1px solid #b48b56;box-shadow:0 0 0 4px #e3ba7945,0 0 0 9px #3d092b50,0 24px 46px #24061775;font-size:clamp(21px,min(3vw,4.25vh),29px);line-height:1.38;width:min(740px,100%);max-width:100%;text-align:center;padding:clamp(26px,4vw,52px)}
+.chapter-stage .paper:before{border:1px solid #b28c5d7f;inset:9px;outline:1px solid #b28c5d38;outline-offset:4px}
+.chapter-stage .paper:after{color:#ae8157;right:20px}
+.chapter-stage .friendship .paper{max-width:760px;padding:clamp(34px,6vw,68px);font-style:italic;font-size:clamp(24px,min(3.5vw,4.8vh),33px)}
+.chapter-stage .gift-room{max-width:1200px}
+.chapter-stage .gift-stage{max-width:1050px;gap:clamp(10px,2vw,30px);background:radial-gradient(ellipse at 50% 76%,#f0b2a31a,#330c201f 55%,transparent 80%);border-color:#e3b4747a;padding:16px 8px 13px}
+.chapter-stage .gift-image{height:clamp(115px,min(24vw,31vh),280px)}
+.chapter-stage .gift-name{font-size:clamp(20px,2.4vw,26px);color:#ffe5c8}
+.chapter-stage .gift-note,.chapter-stage .flower-message{background:radial-gradient(ellipse,#fff2d9,#eccb9f);border:1px solid #bd9561;box-shadow:0 0 0 3px #ac774560,0 13px 27px #38091a55;color:#6a2039}
+.chapter-stage .flower-message{border-radius:1px;width:min(540px,100%);margin-top:16px;padding:14px 18px}
+.chapter-stage .garden{width:min(740px,100%);max-width:740px;gap:24px;margin:17px auto 10px}
+.chapter-stage .flower{height:155px;width:min(100%,145px)}
+.chapter-stage .flower .bloom{scale:1.17}
+.chapter-stage .flower small{font-size:14px}
+.chapter-stage .timeline{width:min(870px,100%);max-width:870px;gap:12px 32px;margin-top:10px}
+.chapter-stage .timeline .moment{background:linear-gradient(140deg,#d17c8e1c,#29051b44);border:1px solid #e1b9846b;border-radius:0;padding:20px 20px 18px;box-shadow:0 7px 20px #3b0b241f}
+.chapter-stage .moment h3{font-size:clamp(23px,3.2vw,32px)}
+.chapter-stage .moment p{color:#ffe2d0;font-size:clamp(16px,2.2vw,19px)}
+.chapter-stage .moment .date{color:#ffd6a2;font-size:12px}
+.chapter-stage .clock{gap:clamp(10px,2vw,22px);padding:22px 18px;width:min(690px,100%);border-top:1px solid #e8c38f99;border-bottom:1px solid #e8c38f99;background:linear-gradient(90deg,transparent,#31041936,transparent);box-shadow:0 17px 45px #370a201e}
+.chapter-stage .unit{width:25%;border:1px solid #d6b2836b;min-width:0;padding:17px 8px 12px;background:linear-gradient(145deg,#e5b08b13,#38081f48);box-shadow:inset 0 0 0 4px #bf956126}
+.chapter-stage .unit strong{font-size:clamp(38px,6vw,78px);line-height:1.05;color:#fff0cf}
+.chapter-stage .unit span{font-size:12px;letter-spacing:.06em;color:#f2cda8}
+.chapter-nav{background:linear-gradient(90deg,#4f1028,#6d263e,#4d0c25);border-top:1px solid #ddbc827a;box-shadow:0 -9px 32px #2c092438}
+.chapter-button{background:#60203c;border-color:#dfb87b;color:#fff2da;box-shadow:0 2px 7px #2c081b40}
+.chapter-button.next{background:linear-gradient(145deg,#f9e6c2,#d9ac75);color:#59172e}
+.chapter-progress i{background:#f2ca8b4a}
+.chapter-progress i.current{background:#ffe9b4;box-shadow:0 0 11px #ffd78b88}
+#petals{z-index:51}
+#petals .petal{
+ width:var(--petal-size,9px);height:calc(var(--petal-size,9px) * 1.65);background:var(--petal-color,#dda3ac);
+ border-radius:80% 13% 72% 32%;box-shadow:inset -2px -2px 2px #6e2e4540,0 0 5px #f3b7bf35;opacity:0;
+ animation-name:royalPetal;animation-timing-function:linear;animation-fill-mode:forwards
+}
+@keyframes royalPetal{
+ 0%{transform:translate3d(0,-5vh,0) rotate(0deg) rotateY(0);opacity:0}
+ 10%{opacity:.65}28%{transform:translate3d(calc(var(--drift)*-.35),28vh,0) rotate(85deg) rotateY(35deg)}
+ 57%{transform:translate3d(var(--drift),58vh,0) rotate(130deg) rotateY(-20deg)}
+ 86%{opacity:.65}100%{transform:translate3d(calc(var(--drift)*.55),110vh,0) rotate(var(--petal-rotate)) rotateY(22deg);opacity:0}
+}
+/* One physically styled royal scroll: the bottom roller descends as the parchment unfurls. */
+.chapter-stage .royal-letter{max-width:1020px;justify-content:safe center;padding-top:7px!important;padding-bottom:25px!important}
+.chapter-stage .royal-letter .scroll-title{font-size:clamp(32px,min(5vw,6.4vh),58px);margin:0 0 12px}
+.royal-scroll{width:min(860px,100%);position:relative;isolation:isolate;filter:drop-shadow(0 17px 23px #28041880)}
+.scroll-rod{height:20px;position:relative;width:100%;z-index:4;display:flex;align-items:center;justify-content:center;border-radius:12px;
+ background:linear-gradient(0deg,#683e22 0,#bd915e 13%,#edce91 29%,#a5743c 49%,#f7df9e 69%,#ae7745 85%,#674021 100%);border:1px solid #a47a42;box-shadow:0 3px 10px #3c0d207d}
+.scroll-rod::before,.scroll-rod::after{content:'';position:absolute;top:-5px;bottom:-5px;width:23px;border-radius:45%;background:linear-gradient(90deg,#693d25,#dfb879 27%,#f6d9a7 49%,#aa753e 77%,#674021);border:1px solid #b58a56;box-shadow:0 3px 8px #3c0d2066}
+.scroll-rod::before{left:0}.scroll-rod::after{right:0}
+.scroll-rod i{height:calc(100% - 4px);width:calc(100% - 32px);border-radius:10px;border-left:3px solid #fff0b9aa;border-right:3px solid #fff0b9aa}
+.scroll-unfurl{display:grid;grid-template-rows:1fr;margin:0 15px;position:relative;z-index:1;overflow:hidden}
+.scroll-inside{min-height:0;overflow:hidden}
+.royal-letter.chapter-active .scroll-unfurl{animation:royalUnroll 1.9s .25s cubic-bezier(.23,.77,.21,1) both}
+@keyframes royalUnroll{from{grid-template-rows:0fr}to{grid-template-rows:1fr}}
+.scroll-sheet{position:relative;display:flex;flex-direction:column;gap:clamp(12px,1.7vh,22px);padding:clamp(19px,3.4vw,45px) clamp(25px,5vw,65px);
+ background:linear-gradient(90deg,#d1ac7d57,transparent 8%,transparent 92%,#bd915a63),radial-gradient(ellipse at 49% 43%,#fff4df 20%,#efd8b2 91%);color:#582132;border-left:1px solid #d6b17b;border-right:1px solid #d6b17b;white-space:pre-line}
+.scroll-sheet::before{content:'';position:absolute;inset:10px 12px;border:1px solid #a5774666;outline:1px solid #bd8f5533;outline-offset:3px;pointer-events:none}
+.scroll-sheet::after{content:'';position:absolute;inset:0;box-shadow:inset 0 12px 18px -16px #7d4a31,inset 0 -12px 18px -16px #7d4a31;pointer-events:none}
+.scroll-emblem{align-self:center;display:flex;align-items:center;gap:12px;color:#a87a42;font:30px/1 var(--serif)}
+.scroll-emblem span{font-size:17px}
+.scroll-prose{font:500 clamp(20px,min(2.4vw,3.15vh),25px)/1.35 var(--serif);text-align:left;white-space:pre-line;overflow-wrap:anywhere}
+.scroll-prose:first-of-type:first-letter{font-size:1.7em;color:#8b2d43}
+.scroll-rule{display:flex;align-items:center;gap:13px;color:#af7b48;width:min(300px,78%);align-self:center;font-size:17px;line-height:1}
+.scroll-rule::before,.scroll-rule::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b58b51)}
+.scroll-rule::after{transform:scaleX(-1)}
+.scroll-question{font:600 clamp(19px,min(2.4vw,3.3vh),25px)/1.28 var(--serif);text-align:center;color:#82263d;white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere}
+.bottom-emblem{font-size:23px;margin-top:-4px}
+/* Finale: a lit gilded stage, ring box, and two stable answer controls. */
+.chapter-stage .proposal-answer{max-width:970px}
+.chapter-stage .proposal-answer h2{font-size:clamp(37px,min(6.5vw,8.4vh),76px);margin:0 0 clamp(12px,3vh,30px)}
+.proposal-answer .ring-button{width:min(440px,100%);position:relative;padding:4px 0 0}
+.proposal-answer .ring-stage{height:clamp(155px,min(43vw,35vh),310px);margin:0 auto}
+.proposal-answer .ring-stage::before{inset:3% 12%;border-radius:50%;background:radial-gradient(ellipse,#e5b07847 0,transparent 67%);box-shadow:inset 0 0 0 1px #e6bc8538,0 0 0 9px #e6bc8510,0 0 0 18px #e6bc8510}
+.proposal-answer .ring-closed{width:55%;max-width:180px;height:62%;border-radius:14px;background:linear-gradient(135deg,#d66680,#9b3655 38%,#66162d 75%);border-color:#d6928e}
+.proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:clamp(150px,min(49vw,39vh),330px)}
+.proposal-answer .ring-open{filter:drop-shadow(0 17px 16px #25031899)}
+.proposal-answer .ring-caption{border-top:1px solid #f0c49577;padding-top:10px;font:500 17px var(--serif);letter-spacing:.02em;color:#fff0d5}
+#answerContent{width:min(480px,100%);position:relative}
+.answer-flourish{margin:8px auto 17px;color:#f5d5a0;font:23px/1 var(--serif);text-shadow:0 0 15px #f8c59066}
+.answer-options{max-width:420px;gap:16px}
+.answer-options button,.answer-options button:last-child{background:linear-gradient(140deg,#f8e5bf,#dbaf79);color:#68243c;border-color:#f6d8a2;min-height:51px;box-shadow:0 7px 20px #3b0b2366,inset 0 0 0 3px #bd8e543c;border-radius:2px;font-size:16px;transition:box-shadow .2s,filter .2s}
+.answer-options button:hover{box-shadow:0 8px 21px #30081a80,0 0 16px #f1c68e55;filter:brightness(1.055)}
+.answer-options button:focus-visible{outline:2px solid #fff5dd;outline-offset:4px}
+.answer-message{min-height:0;color:#fff0d3;margin-top:18px;text-shadow:0 2px 12px #280519}
+@media(max-width:780px){
+ .scene-decor{inset:0 0 calc(60px + var(--safe-bottom))}
+ .scene-floral{background:url('floral-stationery.webp') left top/130% auto no-repeat,url('floral-stationery.webp') right bottom/130% auto no-repeat;
+ mask-image:linear-gradient(90deg,#0009 0%,#0003 18%,transparent 42%,transparent 58%,#0003 82%,#0009 100%);opacity:.8}
+ .scene-frame{inset:30px 6px 7px;outline-offset:-4px}
+ .scene-frame i{width:25px;height:25px;border-radius:8px 0 0 0}
+ .scene-frame i::before{font-size:15px;left:3px;top:1px}
+ .scene-halo{width:85%;height:63%;opacity:.3}
+ .chapter-stage{padding-inline:max(17px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .chapter-stage section{padding-inline:4px!important}
+ .chapter-stage h2{font-size:clamp(34px,8.9vw,50px);margin-bottom:16px}
+ .chapter-stage .section-ornament{font-size:23px;width:78%}
+ .chapter-stage .paper{font-size:clamp(20px,5vw,27px);padding:25px 22px}
+ .chapter-stage .friendship .paper{font-size:clamp(22px,6vw,28px);padding:30px 24px}
+ .chapter-stage .gift-stage{padding:10px 1px;max-width:430px;gap:9px 12px}
+ .chapter-stage .gift-image{height:clamp(92px,min(37vw,19vh),170px)}
+ .chapter-stage .gift-name{font-size:20px}
+ .chapter-stage .garden{max-width:350px;gap:10px 22px}
+ .chapter-stage .flower{height:112px;width:116px}
+ .chapter-stage .flower .bloom{scale:.9}
+ .chapter-stage .flower-message{margin-top:9px;padding:10px 13px;font-size:21px}
+ .chapter-stage .timeline{padding-left:17px;gap:8px 0}
+ .chapter-stage .timeline .moment,.chapter-stage .timeline .moment:nth-child(odd){padding:11px 10px 10px 11px;text-align:left}
+ .chapter-stage .moment h3{font-size:23px}
+ .chapter-stage .moment p{font-size:16px}
+ .chapter-stage .clock{padding:12px 3px;gap:6px}
+ .chapter-stage .unit{padding:12px 3px 9px}
+ .chapter-stage .unit strong{font-size:clamp(30px,9vw,48px)}
+ .chapter-stage .unit span{font-size:9px}
+ .chapter-stage .royal-letter{padding:7px 0 22px!important}
+ .chapter-stage .royal-letter .scroll-title{font-size:36px;margin:0 0 12px}
+ .royal-scroll{width:100%;filter:drop-shadow(0 9px 17px #28041880)}
+ .scroll-rod{height:14px}
+ .scroll-rod::before,.scroll-rod::after{width:17px;top:-4px;bottom:-4px}
+ .scroll-unfurl{margin:0 8px}
+ .scroll-sheet{padding:26px 16px;gap:14px}
+ .scroll-sheet::before{inset:6px 5px;outline-offset:2px}
+ .scroll-emblem{font-size:23px}
+ .scroll-prose{font-size:clamp(18px,4.8vw,22px);line-height:1.38}
+ .scroll-question{font-size:clamp(17px,4.6vw,21px);line-height:1.3}
+ .proposal-answer .ring-button{width:min(330px,96%)}
+ .proposal-answer .ring-stage{height:clamp(130px,min(46vw,32vh),260px)}
+ .proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:clamp(130px,min(59vw,34vh),270px)}
+ .chapter-stage .proposal-answer h2{font-size:clamp(36px,10.2vw,58px);margin:0 0 17px}
+ .answer-options{gap:11px}
+ .answer-options button,.answer-options button:last-child{min-height:48px}
+ .answer-flourish{font-size:20px;margin:9px auto 15px}
+ .answer-message{font-size:20px;line-height:1.3}
+}
+@media(max-width:375px) and (max-height:700px){
+ .chapter-stage{padding-inline:16px}
+ .chapter-stage h2{font-size:31px;margin-bottom:12px}
+ .chapter-stage .section-ornament{font-size:20px}
+ .chapter-stage .gift-image{height:clamp(82px,17vh,110px)}
+ .chapter-stage .gift-name{font-size:17px}
+ .chapter-stage .timeline .moment,.chapter-stage .timeline .moment:nth-child(odd){padding:5px 7px 6px 10px}
+ .chapter-stage .moment h3{font-size:20px}
+ .chapter-stage .moment .date{font-size:10px}
+ .chapter-stage .proposal-answer h2{font-size:34px}
+ .proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:160px}
+ .answer-message{font-size:18px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .scene-decor{inset:0 0 calc(47px + var(--safe-bottom))}
+ .scene-floral{background-size:100% 100%}
+ .chapter-stage h2{font-size:36px;margin:3px 0 10px}
+ .chapter-stage .paper{padding:22px 25px;font-size:20px}
+ .chapter-stage .gift-stage{max-width:880px;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:8px 3px}
+ .chapter-stage .gift-image{height:clamp(78px,27vh,155px)}
+ .chapter-stage .gift-name{font-size:18px}
+ .chapter-stage .garden{grid-template-columns:repeat(4,minmax(0,1fr));max-width:570px;gap:6px}
+ .chapter-stage .flower{height:100px}
+ .chapter-stage .flower .bloom{scale:.8}
+ .chapter-stage .flower-message{padding:7px 12px}
+ .chapter-stage .timeline .moment,.chapter-stage .timeline .moment:nth-child(odd){padding:7px 10px}
+ .chapter-stage .timeline .moment h3{font-size:21px}
+ .chapter-stage .timeline .moment p{font-size:16px}
+ .chapter-stage .clock{padding:9px 10px}
+ .chapter-stage .unit{padding:9px}
+ .chapter-stage .unit strong{font-size:40px}
+ .chapter-stage .royal-letter .scroll-title{font-size:31px;margin:0 0 7px}
+ .scroll-sheet{padding:22px 31px;gap:13px}
+ .scroll-prose{font-size:19px}
+ .scroll-question{font-size:19px}
+ .chapter-stage .proposal-answer h2{font-size:31px;margin:0 0 6px}
+ .proposal-answer .ring-stage,.proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:110px}
+ .answer-flourish{margin:2px auto 6px;font-size:17px}
+ .answer-options button,.answer-options button:last-child{min-height:39px;padding:7px}
+ .answer-message{margin:8px auto 0;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.scene-floral,.royal-letter.chapter-active .scroll-unfurl{animation:none!important}}
+body.motion-off .scene-floral,body.motion-off .royal-letter.chapter-active .scroll-unfurl{animation:none!important}
+/* Deeper maroon undertones and a more compact, readable single-sheet invitation. */
+#story[data-theme=rosewood]{--scene-core:#8d344d;--scene-mid:#6f2038;--scene-deep:#430d22}
+#story[data-theme=cranberry]{--scene-core:#9b3d4a;--scene-mid:#772132;--scene-deep:#3e091c}
+#story[data-theme=claret]{--scene-core:#7e3049;--scene-mid:#60172e;--scene-deep:#370a20}
+#story[data-theme=oxblood]{--scene-core:#872d3a;--scene-mid:#64202e;--scene-deep:#370d1c}
+#story[data-theme=ruby]{--scene-core:#93233f;--scene-mid:#71172f;--scene-deep:#3b091e}
+.scroll-prose p{margin:0 0 12px;white-space:pre-line}
+.scroll-prose p:last-child{margin:0}
+.scroll-prose:first-of-type:first-letter{font-size:inherit;color:inherit}
+.scroll-prose:first-of-type p:first-child::first-letter{font-size:1.5em;color:#8b2d43}
+@media(min-width:781px){
+ .royal-scroll{width:min(940px,100%)}
+ .scroll-sheet{gap:11px;padding:24px 43px}
+ .scroll-prose{font-size:clamp(20px,min(2.3vw,2.9vh),24px);line-height:1.3}
+ .scroll-question{font-size:clamp(18px,min(2.3vw,2.9vh),23px);line-height:1.24}
+ .scroll-emblem{font-size:25px}
+ .bottom-emblem{font-size:19px}
+}
+@media(min-width:781px) and (max-height:820px){
+ .chapter-stage .royal-letter .scroll-title{font-size:clamp(30px,5.7vh,48px);margin-bottom:8px}
+ .scroll-sheet{gap:8px;padding:18px 35px}
+ .scroll-prose{font-size:21px;line-height:1.27}
+ .scroll-prose p{margin-bottom:9px}
+ .scroll-question{font-size:20px}
+ .scroll-rod{height:16px}
+}
+@media(max-width:780px){.scroll-sheet{gap:12px}.scroll-prose p{margin-bottom:9px}}
+/* The bottom roller stays attached to the parchment throughout the reveal. */
+.scroll-unfurl{display:block;height:auto}
+.royal-letter.chapter-active .scroll-unfurl{animation:royalHeight 1.72s .18s cubic-bezier(.25,.74,.25,1) backwards}
+@keyframes royalHeight{0%{height:0}100%{height:var(--unroll-height,780px)}}
+@media(max-width:780px){
+ .scene-floral{background:none}
+ .scene-floral::before,.scene-floral::after{content:'';position:absolute;left:0;right:0;height:52%;background-image:url('floral-stationery.webp');background-repeat:no-repeat;background-size:145% auto;pointer-events:none}
+ .scene-floral::before{top:0;background-position:left top;mask-image:linear-gradient(#000 0%,#000b 35%,transparent 95%)}
+ .scene-floral::after{bottom:0;background-position:right bottom;mask-image:linear-gradient(0deg,#000 0%,#000b 35%,transparent 95%)}
+}
+@media(max-width:500px) and (min-height:700px){
+ .chapter-stage .royal-letter .scroll-title{font-size:32px;margin-bottom:9px}
+ .scroll-sheet{padding:18px 13px;gap:8px}
+ .scroll-emblem{font-size:22px}
+ .scroll-prose{font-size:17.5px;line-height:1.27}
+ .scroll-prose p{margin-bottom:8px}
+ .scroll-question{font-size:17px;line-height:1.22}
+ .bottom-emblem{font-size:17px;margin-top:0}
+}

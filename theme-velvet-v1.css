@@ -1,0 +1,31 @@
+/* Shared textile and palette for every chapter, including the opening curtain. */
+:root,html[data-velvet-theme="black"]{
+ --velvet-base:#080808;--velvet-filter:grayscale(1) brightness(1.65) contrast(1.10);
+ --velvet-nav:#090909df;--velvet-control:#151515d9;--velvet-note:#141414db;--velvet-clock:#111111b5;--velvet-flower:#19191966;--velvet-glow:#c6b8a42c
+}
+html[data-velvet-theme="burgundy"]{
+ --velvet-base:#30070b;--velvet-filter:saturate(1.12) brightness(1.03) contrast(1.03);
+ --velvet-nav:#29070de6;--velvet-control:#3e0d16d9;--velvet-note:#310911db;--velvet-clock:#3c0d14b5;--velvet-flower:#510c1b66;--velvet-glow:#ce9b762b
+}
+html,body.chapter-mode{background-color:var(--velvet-base)}
+body.chapter-mode::before{background:var(--velvet-base)}
+.hero,body.chapter-mode #story[data-theme]{isolation:isolate;background:var(--velvet-base)!important;background-image:none!important}
+.black-velvet{position:absolute;inset:0;pointer-events:none;z-index:-2;background:url('velvet-sculpted.webp') center/cover no-repeat;filter:var(--velvet-filter);opacity:1}
+#story .black-velvet{z-index:-1}
+.chapter-nav{background:var(--velvet-nav);border-top-color:#c9a87c55}
+.top-actions .pill{background:var(--velvet-control)}
+.top-actions #themeBtn{font-size:19px}
+.chapter-stage .gift-note,.chapter-stage .flower-message{background:var(--velvet-note)}
+.chapter-stage .clock{background:var(--velvet-clock)}
+.chapter-stage .flower{background:var(--velvet-flower)}
+.chapter-stage .flower[aria-pressed=true]{background:#b8866540}
+.playlist-link{background:var(--velvet-clock)}
+.proposal-answer .ring-stage::before{background:radial-gradient(ellipse at 50% 55%,var(--velvet-glow),transparent 75%)}
+.hero .tap-hint{background:transparent}
+/* Reveal the very same fabric as two theatrical curtain panels. */
+#curtain i{background:var(--velvet-base) url('velvet-sculpted.webp') left center/200% 100% no-repeat;filter:var(--velvet-filter);box-shadow:inset -18px 0 28px #0008;border-color:#bd9b75}
+#curtain i:nth-child(2){background-position:right center;box-shadow:inset 18px 0 28px #0008;border-color:#bd9b75}
+html.theme-pending body>*{visibility:hidden}
+html.theme-pending body{background:#080808}
+html.theme-pending body::before{background:#080808}
+@media(max-width:420px){.top-actions{gap:4px}.top-actions .pill{width:34px;min-width:34px;height:34px;padding:0}.top-actions #themeBtn{font-size:17px}}

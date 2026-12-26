@@ -1,0 +1,98 @@
+/* Personal keepsakes: warm stationery, subtle ribbon tape and cream borders.
+   The photos themselves retain their original colours and proportions. */
+.chapter-stage .memory-section{max-width:1120px}
+.memory-section h2{margin-bottom:clamp(20px,4vh,42px)}
+.chapter-stage .memory-section .gallery{
+ width:min(100%,900px);max-width:900px;display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.1vw,42px);
+ padding:11px 5px 22px;align-items:center;justify-items:center;
+}
+.chapter-stage .memory-section .frame{
+ position:relative;width:100%;max-width:265px;min-width:0;overflow:visible;
+ background:#f6e9d4;color:#662329;border:1px solid #c3a379;
+ box-shadow:0 13px 27px #19020899,0 0 0 1px #fff0d329 inset;
+ padding:10px 10px 16px;
+}
+.chapter-stage .memory-section .frame[hidden]{display:none!important}
+.memory-section .frame::before{
+ content:"";position:absolute;z-index:3;left:50%;top:-10px;width:36%;height:19px;
+ transform:translateX(-50%) rotate(-7deg);
+ background:repeating-linear-gradient(100deg,#dfb39199 0 1px,#efd3a8c9 1px 4px);
+ clip-path:polygon(3% 0,100% 2%,97% 29%,100% 52%,96% 76%,99% 100%,0% 97%,3% 65%,0 42%,4% 19%);
+ box-shadow:0 2px 3px #1d050d55;pointer-events:none;
+}
+.memory-section .frame:nth-child(2)::before{transform:translateX(-50%) rotate(5deg);background:repeating-linear-gradient(100deg,#ad6f7199 0 1px,#cb9391c9 1px 4px)}
+.memory-section .frame::after{
+ content:"♡";position:absolute;right:5px;bottom:3px;font-size:18px;color:#87383f;line-height:1;
+ pointer-events:none;
+}
+.chapter-stage .memory-section .photo-mat{
+ width:100%;max-height:unset;aspect-ratio:4/5;background:#3b2125;border:1px solid #bca080;
+ overflow:hidden;position:relative;box-shadow:none;
+}
+.chapter-stage .memory-section .photo-mat img{
+ width:100%;height:100%;display:block;object-fit:cover;object-position:center 69%;background:none;cursor:zoom-in;
+}
+.chapter-stage .memory-section .photo-mat img[hidden]{display:none!important}
+.chapter-stage .memory-section .photo-mat #photo2,
+.chapter-stage .memory-section .photo-mat #photo3{object-position:center 78%}
+.chapter-stage .memory-section .frame p{
+ font:italic 500 clamp(17px,2vw,24px)/1.16 var(--serif);
+ padding:0 10px;margin:12px 0 0;text-align:center;min-height:1.2em;
+ color:#6c2a31;
+}
+.chapter-stage .memory-section .frame:has(img:focus-visible){outline:2px solid #f4cb8d;outline-offset:4px}
+.photo-dialog img{object-fit:contain;max-height:min(70vh,680px);max-width:100%}
+.photo-dialog p{font-style:italic}
+.proposal-answer .ring-button{width:min(410px,96%)}
+.proposal-answer .ring-stage{width:min(350px,94%);height:clamp(175px,min(43vw,31vh),300px)}
+.proposal-answer .ring-stage::before{inset:2% 9%;border-color:#dac29a4d;outline-color:#dac29a20}
+.proposal-answer .ring-closed.ring-closed-art{
+ position:absolute;inset:5% 6%;width:88%;height:90%;max-width:none;max-height:none;
+ margin:auto;object-fit:contain;border:none;border-radius:0;box-shadow:none;background:transparent;
+ filter:drop-shadow(0 11px 12px #160106cf);transform:scale(1);transition:opacity .42s,transform .6s;
+}
+.proposal-answer .ring-button[aria-expanded=true] .ring-closed-art{
+ opacity:0;transform:translateY(-8px) rotate(-5deg) scale(.88);
+}
+.proposal-answer .ring-open{inset:1%;width:98%;height:98%;object-fit:contain;filter:drop-shadow(0 11px 13px #160106c5)}
+.proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:clamp(185px,min(47vw,36vh),320px)}
+.text-me-now{
+ font:400 clamp(29px,4.4vw,43px)/1.15 var(--script);color:#f7e5c7;
+ margin:15px auto 0;text-shadow:0 3px 12px #180105;
+ animation:textMeAppear .85s .55s both;
+}
+@keyframes textMeAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:780px){
+ .chapter-stage .memory-section .gallery{grid-template-columns:repeat(2,minmax(0,1fr));width:min(420px,100%);gap:18px 14px;padding:14px 4px 17px}
+ .chapter-stage .memory-section .frame{max-width:190px;padding:7px 7px 12px}
+ .chapter-stage .memory-section .frame:last-child{grid-column:1/-1;width:calc((100% - 14px)/2);max-width:190px}
+ .chapter-stage .memory-section .photo-mat{max-height:21vh;aspect-ratio:4/5}
+ .chapter-stage .memory-section .frame p{font-size:16px;margin:8px 0 0;padding:0 6px}
+ .memory-section .frame::before{height:14px;top:-8px}
+ .memory-section .frame::after{font-size:14px;right:4px;bottom:3px}
+ .proposal-answer .ring-stage,.proposal-answer .ring-button[aria-expanded=true] .ring-stage{width:min(275px,95%);height:clamp(160px,min(65vw,29vh),265px)}
+ .text-me-now{font-size:clamp(28px,8vw,37px);margin-top:12px}
+}
+@media (orientation:landscape) and (max-height:550px){
+ .chapter-stage .memory-section .gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px;gap:13px;padding:9px 2px 10px}
+ .chapter-stage .memory-section .frame,.chapter-stage .memory-section .frame:last-child{width:100%;max-width:175px;grid-column:auto;padding:5px 5px 9px}
+ .chapter-stage .memory-section .photo-mat{max-height:34vh;aspect-ratio:4/5}
+ .chapter-stage .memory-section .frame p{font-size:15px;margin:5px 0 0}
+ .proposal-answer .ring-stage,.proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:clamp(105px,34vh,160px);width:min(235px,95%)}
+ .text-me-now{font-size:26px;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.text-me-now{animation:none}}
+body.motion-off .text-me-now{animation:none}
+/* The shortest portrait displays keep all three keepsakes in view. */
+@media(max-width:780px) and (max-height:660px) and (orientation:portrait){
+ .chapter-stage .memory-section h2{font-size:clamp(30px,9.8vw,38px);margin:0 0 9px}
+ .chapter-stage .memory-section .section-ornament{font-size:19px;margin:0 auto 4px}
+ .chapter-stage .memory-section .gallery{width:min(300px,100%);gap:13px 12px;margin:0 auto;padding:8px 5px 8px}
+ .chapter-stage .memory-section .frame,.chapter-stage .memory-section .frame:last-child{max-width:125px;padding:6px 6px 11px}
+ .chapter-stage .memory-section .photo-mat{height:clamp(76px,17vh,112px);width:auto;min-height:0;max-height:none;aspect-ratio:4/5;margin-inline:auto}
+ .chapter-stage .memory-section .frame p{font-size:14px;line-height:1.08;margin-top:5px}
+ .chapter-stage .proposal-answer .ring-stage,.chapter-stage .proposal-answer .ring-button[aria-expanded=true] .ring-stage{height:clamp(135px,29vh,185px);width:min(220px,94%)}
+ .chapter-stage .proposal-answer h2{font-size:clamp(34px,10.7vw,45px);margin-bottom:12px}
+ .chapter-stage .proposal-answer .text-me-now{font-size:29px;margin-top:9px}
+}
